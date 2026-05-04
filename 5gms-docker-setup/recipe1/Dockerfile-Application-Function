@@ -49,8 +49,9 @@ RUN apt-get update && apt-get install -y meson python3-venv python3-pip
 
 # Clone the repository
 # RUN git clone --recurse-submodules https://github.com/5G-MAG/rt-5gms-application-function.git
-RUN git clone --recurse-submodules https://github.com/xstarling/rt-5gms-application-function.git
-
+# 采用development分支 （底层../src/5gmsaf/msaf-m5-sm.c:702和../src/5gmsaf/service-access-information.c:246，这两个代码有问题导致session读取失败）
+RUN git clone -b development --recurse-submodules https://github.com/xstarling/rt-5gms-application-function.git
+ 
 # Set working directory
 WORKDIR /rt-5gms-application-function
 

@@ -5,18 +5,21 @@ services:
             dockerfile: Dockerfile-Application-Server
         ports:
             - "80:80"
+            # - "9980:9080"  # 在nginx.conf配置端口无效，openresty.py脚本会动态根据nginx.conf.tmpl生成nginx.conf文件
         volumes:
             - ./application-server.conf:/etc/5gmag/as/conf/application-server.conf
             - ./shared:/shared
+            - ./lua/:/usr/local/openresty/nginx/lua/:ro  # 映射自己的lua脚本文件夹
 
     application-function:
         build:
             context: ./
             dockerfile: Dockerfile-Application-Function
         ports:
-            - "5555:5555"
-            - "7778:7778"
+            - "5555:5555" # M1 Port
+            - "7778:7778" # M5 Port
             - "4444:4444"
+            - "6464:6464" # MAF port
         volumes:
             - ./msaf.yaml:/etc/open5gs/alternate-msaf.yaml
             - ./af-reports:/af-reports
@@ -30,9 +33,9 @@ services:
         ports:
             - "8000:8000"
         volumes:
-            - ./af-sync.conf:/etc/rt-5gms/af-sync.conf
-            - ./streams.json:/etc/rt-5gms/streams.json
-            - ./shared:/shared
+            - ./initial-config.json:/etc/rt-5gms/initial-config.json
+            - ./media.conf:/etc/rt-5gms/media.conf
+            - ./shared:/usr/share/nginx/html
         depends_on:
             - application-function
             - application-server

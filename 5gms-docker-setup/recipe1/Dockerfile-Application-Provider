@@ -17,7 +17,8 @@ RUN apt-get update && \
 
 # Clone the repository
 # RUN git clone --recurse-submodules https://github.com/5G-MAG/rt-5gms-application-provider
-RUN git clone --recurse-submodules https://github.com/xstarling/rt-5gms-application-provider.git
+RUN git clone  -b development --recurse-submodules https://github.com/xstarling/rt-5gms-application-provider.git
+
 
 
 # Set working directory
@@ -36,7 +37,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 # Copy the entrypoint script
 COPY application-provider-entrypoint.sh /usr/local/bin/application-provider-entrypoint.sh
 
-# Fix line breaks in Windows to Linux 
+# Fix line breaks in Windows to Linux
 RUN sed -i 's/\r$//' /usr/local/bin/application-provider-entrypoint.sh
 
 # Set execute permissions for the entrypoint script
